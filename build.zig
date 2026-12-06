@@ -14,7 +14,7 @@ pub fn build(b: *std.Build) void {
     }).module("vxrt");
 
     const obj = b.addObject(.{
-        .name = "vxprop",
+        .name = "nyxi",
         .root_module = b.createModule(.{
             .root_source_file = b.path("main.zig"),
             .target = target,
@@ -37,8 +37,8 @@ pub fn build(b: *std.Build) void {
     });
     lld.addFileArg(obj.getEmittedBin());
     lld.addArg("-o");
-    const out_bin = lld.addOutputFileArg("vxprop");
+    const out_bin = lld.addOutputFileArg("nyxi");
 
-    const install = b.addInstallBinFile(out_bin, "vxprop");
+    const install = b.addInstallBinFile(out_bin, "nyxi");
     b.getInstallStep().dependOn(&install.step);
 }

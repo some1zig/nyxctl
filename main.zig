@@ -1,4 +1,4 @@
-//! vxprop: libc-free getprop alternative, custom _start
+//! nyxi: libc-free getprop alternative, custom _start
 
 const std = @import("std");
 const linux = std.os.linux;
@@ -45,11 +45,11 @@ fn cstrToSlice(s: [*:0]const u8) []const u8 {
 export fn _start() callconv(.naked) noreturn {
     asm volatile (
         \\mov x0, sp
-        \\b vxprop_entry
+        \\b nyxi_entry
         ::: .{ .memory = true });
 }
 
-export fn vxprop_entry(sp: [*]const usize) noreturn {
+export fn nyxi_entry(sp: [*]const usize) noreturn {
     const argc = sp[0];
     const argv: [*][*:0]const u8 = @ptrFromInt(@intFromPtr(sp) + @sizeOf(usize));
 

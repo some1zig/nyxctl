@@ -1,4 +1,4 @@
-vxprop
+nyxi
 *.o
 .zig-cache/
 zig-out/

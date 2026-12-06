@@ -47,3 +47,30 @@ zig build-obj main.zig -O small -fsingle-threaded -fno-unwind-tables -fstrip -fe
 zig ld.lld -s --gc-sections -e _start vxprop.o -o vxprop && \
 rm -f vxprop.o
 ```
+
+## Benchmarks
+
+Reference device: **OnePlus Pad 4, Snapdragon 8 Elite Gen 5, ColorOS 17**
+
+### Binary Size (`ls -ll`)
+
+| Binary | Size | Notes |
+| --- | --- | --- |
+| `./vxprop` | 8,056 bytes | Static, no `libc` |
+| `/system/bin/toolbox` (`/system/bin/getprop -> toolbox`) | 170,080 bytes | Dynamically linked |
+
+### Speed & Memory (`hyperfine --warmup 5`)
+
+**List all properties (no args):**
+
+| Command | Mean ± σ | Min … Max | Memory | Relative |
+| --- | --- | --- | --- | --- |
+| `./vxprop` | `4.5 ± 1.8 ms` | `2.4 … 10.9 ms` | `1.8 ± 0.0 MiB` | **1.0x** |
+| `/system/bin/getprop` | `9.2 ± 1.5 ms` | `6.3 … 14.9 ms` | `4.9 ± 0.1 MiB` | 2.1x slower (2.8x memory) |
+
+**Single property (`ro.soc.model`):**
+
+| Command | Mean ± σ | Min … Max | Memory | Relative |
+| --- | --- | --- | --- | --- |
+| `./vxprop ro.soc.model` | `1.3 ± 0.4 ms` | `0.3 … 6.2 ms` | `2.5 ± 0.3 MiB` | **1.0x** |
+| `/system/bin/getprop ro.soc.model` | `4.9 ± 1.8 ms` | `2.9 … 11.6 ms` | `3.9 ± 0.1 MiB` | 3.7x slower (1.6x memory) |

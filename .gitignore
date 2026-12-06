@@ -1,0 +1,4 @@
+vxprop
+*.o
+.zig-cache/
+zig-out/

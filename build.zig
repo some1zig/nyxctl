@@ -8,6 +8,11 @@ pub fn build(b: *std.Build) void {
         .optimize = .ReleaseSmall,
     }).module("nyx");
 
+    const vxrt = b.dependency("vxrt", .{
+        .target = target,
+        .optimize = .ReleaseSmall,
+    }).module("vxrt");
+
     const obj = b.addObject(.{
         .name = "vxprop",
         .root_module = b.createModule(.{
@@ -20,6 +25,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     obj.root_module.addImport("nyx", nyx);
+    obj.root_module.addImport("vxrt", vxrt);
 
     const lld = b.addSystemCommand(&.{
         "zig",

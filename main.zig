@@ -2,8 +2,8 @@
 
 const std = @import("std");
 const linux = std.os.linux;
-const vxrt = @import("vxrt.zig");
-const astprop = @import("nyx");
+const vxrt = @import("vxrt");
+const nyx = @import("nyx");
 
 pub const panic = std.debug.noPanic;
 
@@ -54,7 +54,7 @@ export fn vxprop_entry(sp: [*]const usize) noreturn {
     const argv: [*][*:0]const u8 = @ptrFromInt(@intFromPtr(sp) + @sizeOf(usize));
 
     if (argc <= 1) {
-        astprop.listAll(writeProp) catch {
+        nyx.listAll(writeProp) catch {
             vxrt.writeStrErr("listAll failed\n");
             _ = linux.exit_group(1);
             unreachable;
@@ -68,7 +68,7 @@ export fn vxprop_entry(sp: [*]const usize) noreturn {
     const default_value = if (argc > 2) cstrToSlice(argv[2]) else "";
 
     var prop_out: [92]u8 = undefined;
-    const val = astprop.readProp(key, &prop_out) catch |err| {
+    const val = nyx.readProp(key, &prop_out) catch |err| {
         if (err == error.PropertyNotFound or err == error.PropertyNotInTrie) {
             if (default_value.len > 0) {
                 writeValue(default_value);

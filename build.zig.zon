@@ -3,8 +3,12 @@
     .version = "0.0.1",
     .dependencies = .{
         .nyx = .{
-            .url = "git+https://github.com/VXCorp/nyx#23ffe4c197bc51b69ae33c7170d9f59c736c7972",
+            .url = "git+https://github.com/some1zig/nyx#23ffe4c197bc51b69ae33c7170d9f59c736c7972",
             .hash = "nyx-0.0.1-hey4V_dBAAAm7FxWWpN0dp_KMtmoQ9rQgJsBehKUptn1",
+        },
+        .vxrt = .{
+            .url = "git+https://github.com/some1zig/vxrt#b54a8744ef6f7bb40fa70c531ffd80a08aa5b7f9",
+            .hash = "vxrt-0.0.1-UbyVIW0PAACtfODkDBvu3XrleMl6vy8JPqvbkmHTRAxG",
         },
     },
     .minimum_zig_version = "0.17.0",

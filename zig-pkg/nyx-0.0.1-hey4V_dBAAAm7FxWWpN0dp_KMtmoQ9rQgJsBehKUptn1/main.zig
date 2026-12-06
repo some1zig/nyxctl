@@ -2,8 +2,8 @@
 //! (the files in /dev/__properties__/ other than property_info).
 //! Zig, no libc. Faster, lighter, more portable than getprop.
 
-const vxrt = @import("../vxrt.zig");
-const astremap = @import("astremap.zig");
+const vxrt = @import("vxrt.zig");
+const propInfo = @import("propInfo.zig");
 const propArea = @import("propArea.zig");
 
 const propDir = "/dev/__properties__/";
@@ -24,12 +24,12 @@ pub fn listAll(callback: fn (name: []const u8, value: []const u8) void) !void {
     const info = vxrt.mapShared(infoFd, infoSize) orelse return error.CannotMapPropertyInfo;
     defer vxrt.unmap(info);
 
-    const h = astremap.parseHeader(info) orelse return error.UnknownPropertyInfoFormat;
-    const count = astremap.rd(info, h.contexts_off) orelse return error.UnknownPropertyInfoFormat;
+    const h = propInfo.parseHeader(info) orelse return error.UnknownPropertyInfoFormat;
+    const count = propInfo.rd(info, h.contexts_off) orelse return error.UnknownPropertyInfoFormat;
 
     var idx: u32 = 0;
     while (idx < count) : (idx += 1) {
-        const ctx = astremap.contextName(info, h, idx) orelse continue;
+        const ctx = propInfo.contextName(info, h, idx) orelse continue;
 
         var pathBuf: [92]u8 = undefined;
         if (propDir.len + ctx.len + 1 > pathBuf.len) continue;
@@ -58,9 +58,9 @@ fn openAreaForProp(prop: []const u8) !propArea.Area {
     const info = vxrt.mapShared(infoFd, infoSize) orelse return error.CannotMapPropertyInfo;
     defer vxrt.unmap(info);
 
-    const h = astremap.parseHeader(info) orelse return error.UnknownPropertyInfoFormat;
-    const r = astremap.lookup(info, h, prop) orelse return error.PropertyNotInTrie;
-    const ctx = astremap.contextName(info, h, r.ctx) orelse return error.ContextOutOfRange;
+    const h = propInfo.parseHeader(info) orelse return error.UnknownPropertyInfoFormat;
+    const r = propInfo.lookup(info, h, prop) orelse return error.PropertyNotInTrie;
+    const ctx = propInfo.contextName(info, h, r.ctx) orelse return error.ContextOutOfRange;
 
     var pathBuf: [92]u8 = undefined;
     if (propDir.len + ctx.len + 1 > pathBuf.len) return error.ContextNameTooLong;

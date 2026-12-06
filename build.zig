@@ -3,6 +3,11 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
 
+    const nyx = b.dependency("nyx", .{
+        .target = target,
+        .optimize = .ReleaseSmall,
+    }).module("nyx");
+
     const obj = b.addObject(.{
         .name = "vxprop",
         .root_module = b.createModule(.{
@@ -14,6 +19,7 @@ pub fn build(b: *std.Build) void {
             .strip = true,
         }),
     });
+    obj.root_module.addImport("nyx", nyx);
 
     const lld = b.addSystemCommand(&.{
         "zig",

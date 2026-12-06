@@ -1,7 +1,7 @@
 //! propArea: direct translation of Android prop_area.cpp
 //! Handles the mmap'd prop_area file: trie nodes + prop_info
 const std = @import("std");
-const vxrt = @import("../vxrt.zig");
+const vxrt = @import("vxrt.zig");
 
 pub const dataStart = 128;
 pub const areaMagic: u32 = 0x504f5250;

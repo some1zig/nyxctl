@@ -1,0 +1,13 @@
+.{
+    .name = .vxprop,
+    .version = "0.0.1",
+    .dependencies = .{
+        .nyx = .{
+            .url = "git+https://github.com/VXCorp/nyx#23ffe4c197bc51b69ae33c7170d9f59c736c7972",
+            .hash = "nyx-0.0.1-hey4V_dBAAAm7FxWWpN0dp_KMtmoQ9rQgJsBehKUptn1",
+        },
+    },
+    .minimum_zig_version = "0.17.0",
+    .paths = .{""},
+    .fingerprint = 0x2b31fe8770cdbdce,
+}

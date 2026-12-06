@@ -3,7 +3,7 @@
 const std = @import("std");
 const linux = std.os.linux;
 const vxrt = @import("vxrt.zig");
-const astprop = @import("astprop/main.zig");
+const astprop = @import("nyx");
 
 pub const panic = std.debug.noPanic;
 

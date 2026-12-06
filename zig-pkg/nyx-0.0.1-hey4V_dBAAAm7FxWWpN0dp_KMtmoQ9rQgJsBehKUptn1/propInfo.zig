@@ -2,7 +2,7 @@
 //! to map a property name to its SELinux context file.
 
 const std = @import("std");
-const vxrt = @import("../vxrt.zig");
+const vxrt = @import("vxrt.zig");
 
 pub const Header = struct {
     version: u32,

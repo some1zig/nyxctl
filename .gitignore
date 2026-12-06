@@ -2,3 +2,4 @@ nyxi
 *.o
 .zig-cache/
 zig-out/
+zig-pkg/

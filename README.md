@@ -35,6 +35,14 @@ A fast, lightweight, libc-free `getprop` alternative for Android written in Zig.
 ## Building
 
 ```sh
+zig build
+```
+
+This outputs the stripped binary to `zig-out/bin/vxprop`.
+
+Or build manually with:
+
+```sh
 zig build-obj main.zig -O small -fsingle-threaded -fno-unwind-tables -fstrip -femit-bin=vxprop.o && \
 zig ld.lld -s --gc-sections -e _start vxprop.o -o vxprop && \
 rm -f vxprop.o

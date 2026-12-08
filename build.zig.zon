@@ -13,5 +13,5 @@
     },
     .minimum_zig_version = "0.17.0",
     .paths = .{""},
-    .fingerprint = 0x2b31fe8770cdbdce,
+    .fingerprint = 0x721526f1f7cb73d6,
 }
